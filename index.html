@@ -1,0 +1,2871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatRealEstateAI - AI Powered Property Search</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --saffron-light: #FFB366;
+            --green: #138808;
+            --green-light: #2ECC71;
+            --blue: #000080;
+            --blue-light: #3498db;
+            --white: #FFFFFF;
+            --dark: #1B1B2F;
+            --dark-light: #2D3047;
+            --gray: #6D8299;
+            --light-gray: #E8F1F5;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-dark: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --container-width: 1400px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 100%);
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .hindi-font {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--blue) 0%, #1a237e 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            background: linear-gradient(90deg, var(--saffron), var(--green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-subtext {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .language-selector:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-selector select {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 153, 51, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 4rem 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100"><path fill="%23000080" opacity="0.1" d="M0,50 Q250,0 500,50 T1000,50 L1000,100 L0,100 Z"/></svg>');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(90deg, var(--saffron), var(--green), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-visual {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--saffron), var(--green), var(--blue));
+        }
+
+        /* Search Section */
+        .search-section {
+            margin-top: -50px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(0, 0, 128, 0.1);
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .search-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-header h2 i {
+            color: var(--saffron);
+        }
+
+        .search-type {
+            display: flex;
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .type-btn {
+            padding: 10px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .type-btn.active {
+            background: white;
+            color: var(--blue);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: var(--saffron);
+        }
+
+        .form-control {
+            padding: 14px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(0, 0, 128, 0.1);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--blue);
+            pointer-events: none;
+        }
+
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .range-input {
+            flex: 1;
+            height: 6px;
+            -webkit-appearance: none;
+            background: var(--light-gray);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .range-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--blue);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .range-value {
+            min-width: 80px;
+            font-weight: 600;
+            color: var(--blue);
+            text-align: right;
+        }
+
+        .search-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .advanced-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            background: var(--light-gray);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-tag:hover {
+            background: var(--blue);
+            color: white;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--blue), var(--green));
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 128, 0.2);
+        }
+
+        /* Properties Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4rem 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--saffron), var(--green));
+            border-radius: 2px;
+        }
+
+        .view-all {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            gap: 12px;
+            color: var(--saffron);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--saffron);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .property-image {
+            height: 240px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .property-content {
+            padding: 1.8rem;
+        }
+
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .property-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .property-price span {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .property-rating {
+            background: var(--green-light);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+        }
+
+        .property-location i {
+            color: var(--saffron);
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+        }
+
+        .feature-label {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .property-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(0, 0, 128, 0.08);
+            color: var(--blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn.save {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .action-btn.contact {
+            background: linear-gradient(135deg, var(--blue), var(--blue-light));
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* AI Assistant Section */
+        .ai-section {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin: 4rem 0;
+            color: white;
+        }
+
+        .ai-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 3rem;
+            align-items: center;
+        }
+
+        .ai-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--saffron), var(--green-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .ai-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .ai-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-features i {
+            color: var(--saffron);
+            font-size: 1.2rem;
+        }
+
+        .ai-chat {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ai-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .ai-chat-body {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding-right: 10px;
+        }
+
+        .chat-message {
+            max-width: 85%;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .user-message {
+            background: rgba(52, 152, 219, 0.2);
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-message {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 5px;
+        }
+
+        .ai-chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-input {
+            flex: 1;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .ai-input:focus {
+            outline: none;
+            border-color: var(--saffron);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .ai-send-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 153, 51, 0.3);
+        }
+
+        /* RAG Insights */
+        .rag-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 128, 0.1);
+        }
+
+        .rag-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .rag-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .rag-header p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .rag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .rag-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border-left: 5px solid var(--saffron);
+        }
+
+        .rag-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .rag-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--blue);
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .rag-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .rag-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Indian Cities */
+        .cities-section {
+            margin: 4rem 0;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .city-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .city-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .city-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--blue), var(--blue-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .city-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .city-stats {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .city-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        /* Stats */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--saffron), var(--green));
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--saffron);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--saffron);
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-item i {
+            color: var(--saffron);
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--saffron);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--blue), var(--dark));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .ai-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-actions {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: stretch;
+            }
+            
+            .advanced-filters {
+                justify-content: center;
+            }
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 0, 128, 0.1);
+            border-top: 3px solid var(--blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, var(--green-light), var(--green));
+            color: white;
+        }
+
+        .badge-featured {
+            background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+            color: white;
+        }
+
+        .badge-premium {
+            background: linear-gradient(135deg, var(--blue), var(--blue-light));
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Bharat<span>RealEstateAI</span></div>
+                    <div class="logo-subtext hindi-font">आपका विश्वसनीय रियल एस्टेट साथी</div>
+                </div>
+            </div>
+            <div class="nav-container">
+                <div class="nav-links">
+                    <a href="#" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" class="nav-link" id="propertiesLink"><i class="fas fa-building"></i> Properties</a>
+                    <a href="#" class="nav-link" id="agentsLink"><i class="fas fa-user-tie"></i> Agents</a>
+                    <a href="#" class="nav-link" id="loanLink"><i class="fas fa-rupee-sign"></i> Home Loans</a>
+                    <a href="#" class="nav-link" id="calculatorLink"><i class="fas fa-calculator"></i> EMI Calculator</a>
+                    <a href="#" class="nav-link" id="marketLink"><i class="fas fa-chart-line"></i> Market Insights</a>
+                </div>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select>
+                        <option>English</option>
+                        <option class="hindi-font">हिंदी</option>
+                        <option>தமிழ்</option>
+                        <option>తెలుగు</option>
+                        <option>മലയാളം</option>
+                    </select>
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-secondary" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn btn-primary" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Find Your Dream Home in <span>India</span> with AI Power</h1>
+                <p class="hindi-font">भारत का पहला RAG-पावर्ड रियल एस्टेट प्लेटफॉर्म जो 200ms से कम समय में 10 लाख+ प्रॉपर्टी खोजता है और 60% तक लागत कम करता है।</p>
+                <p>Our advanced AI understands Indian property requirements, regional preferences, and local market dynamics to deliver the most relevant results.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1.2M+</div>
+                        <div class="stat-label">Properties Listed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">₹45,000Cr+</div>
+                        <div class="stat-label">Property Value</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Search Accuracy</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem; margin-top: 2rem;">
+                    <i class="fas fa-video"></i> Watch AI Demo
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="hero-visual">
+                    <h3 style="color: var(--blue); margin-bottom: 1rem;"><i class="fas fa-bolt"></i> RAG Technology Benefits</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="background: rgba(255, 153, 51, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid var(--saffron);">
+                            <div style="font-weight: 600; color: var(--dark); margin-bottom: 5px;">₹5,000 Cr Saved</div>
+                            <div style="font-size: 0.9rem; color: var(--gray);">Annual cost reduction for real estate companies</div>
+                        </div>
+                        <div style="background: rgba(19, 136, 8, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid var(--green);">
+                            <div style="font-weight: 600; color: var(--dark); margin-bottom: 5px;">98% Faster Search</div>
+                            <div style="font-size: 0.9rem; color: var(--gray);">Compared to traditional database queries</div>
+                        </div>
+                        <div style="background: rgba(0, 0, 128, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid var(--blue);">
+                            <div style="font-weight: 600; color: var(--dark); margin-bottom: 5px;">Multilingual Support</div>
+                            <div style="font-size: 0.9rem; color: var(--gray);">Search in 12+ Indian languages</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div class="container search-section">
+        <div class="search-container">
+            <div class="search-header">
+                <h2><i class="fas fa-search"></i> Search Properties Across India</h2>
+                <div class="search-type">
+                    <button class="type-btn active" id="buyTab">Buy</button>
+                    <button class="type-btn" id="rentTab">Rent</button>
+                    <button class="type-btn" id="pgTab">PG/Hostel</button>
+                    <button class="type-btn" id="commercialTab">Commercial</button>
+                    <button class="type-btn" id="plotTab">Plot/Land</button>
+                </div>
+            </div>
+            
+            <form id="searchForm">
+                <div class="search-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="city"><i class="fas fa-city"></i> City</label>
+                        <select class="form-control" id="city">
+                            <option value="">Select City</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="delhi">Delhi</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="hyderabad">Hyderabad</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="kolkata">Kolkata</option>
+                            <option value="pune">Pune</option>
+                            <option value="ahmedabad">Ahmedabad</option>
+                            <option value="jaipur">Jaipur</option>
+                            <option value="lucknow">Lucknow</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="locality"><i class="fas fa-map-marker-alt"></i> Locality</label>
+                        <input type="text" class="form-control" id="locality" placeholder="Enter locality/area">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="propertyType"><i class="fas fa-building"></i> Property Type</label>
+                        <select class="form-control" id="propertyType">
+                            <option value="">Any Type</option>
+                            <option value="apartment">Apartment/Flat</option>
+                            <option value="independent">Independent House</option>
+                            <option value="villa">Villa</option>
+                            <option value="studio">Studio Apartment</option>
+                            <option value="penthouse">Penthouse</option>
+                            <option value="farmhouse">Farmhouse</option>
+                            <option value="bunglow">Bunglow</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="budget"><i class="fas fa-rupee-sign"></i> Budget (₹)</label>
+                        <div class="range-container">
+                            <input type="range" class="range-input" id="budget" min="100000" max="50000000" value="5000000" step="500000">
+                            <div class="range-value" id="budgetValue">₹50 Lakh</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="bedrooms"><i class="fas fa-bed"></i> Bedrooms</label>
+                        <select class="form-control" id="bedrooms">
+                            <option value="">Any</option>
+                            <option value="1">1 BHK</option>
+                            <option value="2">2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                            <option value="5">5+ BHK</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="furnishing"><i class="fas fa-couch"></i> Furnishing</label>
+                        <select class="form-control" id="furnishing">
+                            <option value="">Any</option>
+                            <option value="furnished">Fully Furnished</option>
+                            <option value="semi">Semi Furnished</option>
+                            <option value="unfurnished">Unfurnished</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="area"><i class="fas fa-vector-square"></i> Carpet Area (sq.ft.)</label>
+                        <div class="range-container">
+                            <input type="range" class="range-input" id="area" min="300" max="5000" value="1000" step="100">
+                            <div class="range-value" id="areaValue">1,000 sq.ft.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="possession"><i class="fas fa-calendar-alt"></i> Possession</label>
+                        <select class="form-control" id="possession">
+                            <option value="">Any</option>
+                            <option value="ready">Ready to Move</option>
+                            <option value="under-construction">Under Construction</option>
+                            <option value="within-6">Within 6 Months</option>
+                            <option value="within-1">Within 1 Year</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-actions">
+                    <div class="advanced-filters">
+                        <span class="filter-tag"><i class="fas fa-swimming-pool"></i> Swimming Pool</span>
+                        <span class="filter-tag"><i class="fas fa-dumbbell"></i> Gym</span>
+                        <span class="filter-tag"><i class="fas fa-paw"></i> Pet Friendly</span>
+                        <span class="filter-tag"><i class="fas fa-car"></i> Parking</span>
+                        <span class="filter-tag"><i class="fas fa-tree"></i> Garden</span>
+                        <span class="filter-tag"><i class="fas fa-shield-alt"></i> 24x7 Security</span>
+                    </div>
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i> Search Properties
+                        <div class="loading hidden" id="searchLoading"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Featured Properties -->
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured Properties</h2>
+            <a href="#" class="view-all">
+                View All Properties
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="properties-grid" id="propertiesGrid">
+            <!-- Properties will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Indian Cities -->
+    <div class="container cities-section">
+        <div class="section-header">
+            <h2 class="section-title">Properties Across Indian Cities</h2>
+            <a href="#" class="view-all">
+                All Cities
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="cities-grid" id="citiesGrid">
+            <!-- Cities will be loaded here -->
+        </div>
+    </div>
+
+    <!-- AI Assistant Section -->
+    <section class="ai-section">
+        <div class="container ai-container">
+            <div class="ai-content">
+                <h2>AI Property Assistant</h2>
+                <p>Our AI assistant powered by RAG technology understands Indian property market nuances, regional preferences, and can answer queries in multiple Indian languages.</p>
+                
+                <ul class="ai-features">
+                    <li><i class="fas fa-check-circle"></i> Natural language queries in Hindi, Tamil, Telugu, and more</li>
+                    <li><i class="fas fa-check-circle"></i> Real-time property valuation and comparison</li>
+                    <li><i class="fas fa-check-circle"></i> Legal document verification assistance</li>
+                    <li><i class="fas fa-check-circle"></i> EMI calculation and loan eligibility check</li>
+                    <li><i class="fas fa-check-circle"></i> Neighborhood insights and safety ratings</li>
+                </ul>
+                
+                <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--saffron), var(--green));">
+                    <i class="fas fa-robot"></i> Try AI Assistant
+                </button>
+            </div>
+            
+            <div class="ai-chat">
+                <div class="ai-chat-header">
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.2rem;">PropertyAI Assistant</h3>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Online • Powered by RAG</p>
+                    </div>
+                </div>
+                
+                <div class="ai-chat-body" id="chatBody">
+                    <div class="chat-message ai-message">
+                        <p>नमस्ते! मैं आपका AI प्रॉपर्टी असिस्टेंट हूं। मैं आपको भारत में प्रॉपर्टी खोजने, कीमतों की तुलना करने, और स्थानीय बाजार की जानकारी देने में मदद कर सकता हूं। आप किस प्रकार की सहायता चाहते हैं?</p>
+                    </div>
+                    <div class="chat-message ai-message">
+                        <p>Hello! I'm your AI property assistant. I can help you find properties, compare prices, and provide local market insights across India. How can I assist you today?</p>
+                    </div>
+                </div>
+                
+                <div class="ai-chat-input">
+                    <input type="text" class="ai-input" id="chatInput" placeholder="Ask about properties, pricing, neighborhoods...">
+                    <button class="ai-send-btn" id="sendChatBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RAG Technology Insights -->
+    <div class="container">
+        <div class="rag-section">
+            <div class="rag-header">
+                <h2>RAG Technology for Indian Real Estate</h2>
+                <p>Our proprietary RAG (Retrieval-Augmented Generation) system is specifically optimized for the Indian property market, handling regional variations, multiple languages, and local regulations.</p>
+            </div>
+            
+            <div class="rag-grid" id="ragInsights">
+                <!-- RAG insights will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="container">
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="stat-number">2.5M+</div>
+                <div class="stat-text">Compressed Property Listings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="stat-number">180ms</div>
+                <div class="stat-text">Average Search Speed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-number">65%</div>
+                <div class="stat-text">Cost Reduction</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="stat-number">12+</div>
+                <div class="stat-text">Indian Languages Supported</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>BharatRealEstateAI</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1.5rem;">India's most advanced AI-powered real estate platform with RAG technology for faster, smarter property searches.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>1800-123-4567 (Toll Free)</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@bharatrealestateai.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Registered Office: Bengaluru, Karnataka</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Property Types</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Apartments/Flats</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Independent Houses</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Villas</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Farmhouses</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Commercial Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Plots & Land</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> PG/Hostels</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Popular Cities</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Mumbai Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Delhi Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Bangalore Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Hyderabad Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Chennai Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Pune Properties</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Kolkata Properties</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Terms & Conditions</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> RERA Compliance</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Home Loan Assistance</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Legal Verification</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Property Valuation</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Customer Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="hindi-font">© 2023 भारतरियलएस्टेटएआई. सर्वाधिकार सुरक्षित। RERA No: A123456789</p>
+                <p>© 2023 BharatRealEstateAI. All rights reserved. RERA No: A123456789</p>
+                <p style="margin-top: 1rem; font-size: 0.8rem;">Disclaimer: All property details are for informational purposes only. Please verify with the respective developers/owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Details Modal -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Property Details</div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="propertyModalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title">Login / Register</div>
+                <button class="modal-close" id="closeLoginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="loginForm">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="font-size: 2rem; color: var(--blue); margin-bottom: 1rem;">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h2 style="color: var(--dark);">Welcome Back</h2>
+                        <p style="color: var(--gray);">Login to access your saved properties and AI recommendations</p>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" for="modalEmail">Email or Mobile Number</label>
+                        <input type="text" class="form-control" id="modalEmail" placeholder="Enter email or mobile">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label class="form-label" for="modalPassword">Password</label>
+                        <input type="password" class="form-control" id="modalPassword" placeholder="Enter password">
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;" id="submitLogin">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <p style="color: var(--gray);">Don't have an account? 
+                            <a href="#" id="switchToRegister" style="color: var(--blue); font-weight: 600;">Register here</a>
+                        </p>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--light-gray);">
+                        <p style="text-align: center; color: var(--gray); margin-bottom: 1rem;">Or continue with</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <button class="btn btn-secondary" style="flex: 1;">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button class="btn btn-secondary" style="flex: 1;">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="registerForm" class="hidden">
+                    <!-- Registration form will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backend Data Storage -->
+    <script id="backendData" type="application/json">
+        {
+            "properties": [
+                {
+                    "id": 1,
+                    "title": "Luxury 3 BHK Apartment in South Mumbai",
+                    "price": 45000000,
+                    "priceDisplay": "₹4.5 Cr",
+                    "address": "Malabar Hill, Mumbai, Maharashtra",
+                    "bedrooms": 3,
+                    "bathrooms": 3,
+                    "area": 1850,
+                    "areaUnit": "sq.ft.",
+                    "type": "apartment",
+                    "furnishing": "fully-furnished",
+                    "possession": "ready",
+                    "description": "Premium sea-facing apartment in one of Mumbai's most prestigious neighborhoods. Features panoramic views of the Arabian Sea, imported Italian marble flooring, modular kitchen with German appliances, and 24/7 concierge service. Perfect for luxury living with all modern amenities.",
+                    "image": "https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                    "images": [
+                        "https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    ],
+                    "tags": ["Sea View", "Luxury", "Premium", "South Mumbai", "RERA Approved"],
+                    "features": ["Swimming Pool", "Gym", "Club House", "24/7 Security", "Power Backup", "Parking", "Landscaped Garden", "Kids Play Area"],
+                    "amenities": ["Concierge", "House Keeping", "Maintenance Staff", "Visitor Parking", "CCTV Surveillance"],
+                    "builder": "Lodha Group",
+                    "rera": "A123456",
+                    "floor": "15th",
+                    "totalFloors": 25,
+                    "facing": "West (Sea Facing)",
+                    "age": "New Construction",
+                    "monthlyMaintenance": "₹8,000",
+                    "city": "mumbai",
+                    "locality": "Malabar Hill",
+                    "neighborhood": {
+                        "schools": ["Cathedral and John Connon School", "Bombay Scottish School"],
+                        "hospitals": ["Breach Candy Hospital", "Jaslok Hospital"],
+                        "metro": "Walkable distance to upcoming Metro station",
+                        "rating": 4.8,
+                        "safety": "Very High"
+                    },
+                    "marketInsights": {
+                        "pricePerSqft": "₹24,324",
+                        "priceTrend": "increasing",
+                        "annualAppreciation": "12%",
+                        "daysOnMarket": 15,
+                        "similarProperties": ["₹4.2 Cr - 3 BHK @ Nepean Sea Road", "₹4.8 Cr - 3 BHK @ Walkeshwar"]
+                    },
+                    "badge": "premium"
+                },
+                {
+                    "id": 2,
+                    "title": "Modern 2 BHK in Electronic City, Bangalore",
+                    "price": 8500000,
+                    "priceDisplay": "₹85 Lakh",
+                    "address": "Electronic City Phase 1, Bangalore, Karnataka",
+                    "bedrooms": 2,
+                    "bathrooms": 2,
+                    "area": 1200,
+                    "areaUnit": "sq.ft.",
+                    "type": "apartment",
+                    "furnishing": "semi-furnished",
+                    "possession": "ready",
+                    "description": "Well-maintained 2 BHK apartment in a gated community near Electronic City IT hub. Perfect for IT professionals with easy access to tech parks. Features include vitrified flooring, modular kitchen, and ample natural light.",
+                    "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                    "images": [
+                        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    ],
+                    "tags": ["IT Corridor", "Gated Community", "Near Tech Parks", "Bangalore"],
+                    "features": ["Swimming Pool", "Gym", "Club House", "24/7 Security", "Power Backup", "Parking"],
+                    "amenities": ["Maintenance Staff", "Visitor Parking", "CCTV"],
+                    "builder": "Prestige Group",
+                    "rera": "KA567890",
+                    "floor": "5th",
+                    "totalFloors": 10,
+                    "facing": "East",
+                    "age": "5 years",
+                    "monthlyMaintenance": "₹3,500",
+                    "city": "bangalore",
+                    "locality": "Electronic City",
+                    "neighborhood": {
+                        "schools": ["Inventure Academy", "Sri Chaitanya Techno School"],
+                        "hospitals": ["Apollo Hospital", "Fortis Hospital"],
+                        "metro": "10 mins to Electronic City Metro",
+                        "rating": 4.2,
+                        "safety": "High"
+                    },
+                    "marketInsights": {
+                        "pricePerSqft": "₹7,083",
+                        "priceTrend": "stable",
+                        "annualAppreciation": "8%",
+                        "daysOnMarket": 22,
+                        "similarProperties": ["₹82 Lakh - 2 BHK @ Bommanahalli", "₹88 Lakh - 2 BHK @ Sarjapur"]
+                    },
+                    "badge": "featured"
+                },
+                {
+                    "id": 3,
+                    "title": "Spacious 4 BHK Independent House in Delhi",
+                    "price": 35000000,
+                    "priceDisplay": "₹3.5 Cr",
+                    "address": "Vasant Vihar, Delhi",
+                    "bedrooms": 4,
+                    "bathrooms": 4,
+                    "area": 3200,
+                    "areaUnit": "sq.ft.",
+                    "type": "independent",
+                    "furnishing": "unfurnished",
+                    "possession": "ready",
+                    "description": "Beautiful independent house in prime South Delhi location. Spread across 3200 sq.ft. with a lush green garden, private parking for 3 cars, and modern amenities. Perfect for large families seeking privacy and space.",
+                    "image": "https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                    "images": [
+                        "https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    ],
+                    "tags": ["Independent House", "South Delhi", "Prime Location", "Garden"],
+                    "features": ["Garden", "Private Parking", "Security", "Power Backup", "Modular Kitchen"],
+                    "amenities": ["24/7 Water Supply", "CCTV", "Intercom"],
+                    "builder": "DLF",
+                    "rera": "DL123456",
+                    "floor": "Ground + 2",
+                    "totalFloors": 3,
+                    "facing": "North",
+                    "age": "12 years",
+                    "monthlyMaintenance": "₹5,000",
+                    "city": "delhi",
+                    "locality": "Vasant Vihar",
+                    "neighborhood": {
+                        "schools": ["The Shri Ram School", "Delhi Public School"],
+                        "hospitals": ["Indraprastha Apollo Hospital", "AIIMS"],
+                        "metro": "5 mins to Vasant Vihar Metro",
+                        "rating": 4.7,
+                        "safety": "Very High"
+                    },
+                    "marketInsights": {
+                        "pricePerSqft": "₹10,938",
+                        "priceTrend": "increasing",
+                        "annualAppreciation": "10%",
+                        "daysOnMarket": 45,
+                        "similarProperties": ["₹3.8 Cr - 4 BHK @ Greater Kailash", "₹3.2 Cr - 4 BHK @ Hauz Khas"]
+                    },
+                    "badge": "premium"
+                },
+                {
+                    "id": 4,
+                    "title": "Affordable 1 BHK in Hyderabad for Rent",
+                    "price": 18000,
+                    "priceDisplay": "₹18,000/month",
+                    "address": "Gachibowli, Hyderabad, Telangana",
+                    "bedrooms": 1,
+                    "bathrooms": 1,
+                    "area": 650,
+                    "areaUnit": "sq.ft.",
+                    "type": "apartment",
+                    "furnishing": "fully-furnished",
+                    "possession": "ready",
+                    "description": "Fully furnished 1 BHK apartment ideal for bachelors/working professionals in the heart of Hyderabad's IT corridor. Walking distance to major tech parks with all basic amenities included.",
+                    "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                    "images": [
+                        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1484101403633-562f891dc89a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    ],
+                    "tags": ["For Rent", "Fully Furnished", "IT Corridor", "Bachelor Friendly"],
+                    "features": ["Furnished", "WiFi", "Housekeeping", "Security", "Power Backup"],
+                    "amenities": ["Laundry Service", "Canteen", "Common TV Lounge"],
+                    "builder": "Aparna Constructions",
+                    "rera": "TS789012",
+                    "floor": "3rd",
+                    "totalFloors": 8,
+                    "facing": "West",
+                    "age": "3 years",
+                    "securityDeposit": "₹1,00,000",
+                    "city": "hyderabad",
+                    "locality": "Gachibowli",
+                    "neighborhood": {
+                        "schools": ["Oakridge International School", "Johnson Grammar School"],
+                        "hospitals": ["Continental Hospitals", "KIMS Hospitals"],
+                        "metro": "Adjacent to Gachibowli Metro",
+                        "rating": 4.3,
+                        "safety": "High"
+                    },
+                    "marketInsights": {
+                        "pricePerSqft": "₹28",
+                        "priceTrend": "stable",
+                        "annualAppreciation": "5%",
+                        "daysOnMarket": 8,
+                        "similarProperties": ["₹16,000 - 1 BHK @ HITEC City", "₹20,000 - 1 BHK @ Madhapur"]
+                    },
+                    "badge": "new"
+                },
+                {
+                    "id": 5,
+                    "title": "Farmhouse on Chennai Outskirts",
+                    "price": 12500000,
+                    "priceDisplay": "₹1.25 Cr",
+                    "address": "Chengalpattu, Chennai, Tamil Nadu",
+                    "bedrooms": 3,
+                    "bathrooms": 3,
+                    "area": 2,
+                    "areaUnit": "acre",
+                    "type": "farmhouse",
+                    "furnishing": "unfurnished",
+                    "possession": "ready",
+                    "description": "Beautiful farmhouse on 2-acre land just 45 minutes from Chennai city. Features organic farm, mango orchard, swimming pool, and modern living quarters. Perfect for weekend getaways or agricultural ventures.",
+                    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                    "images": [
+                        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    ],
+                    "tags": ["Farmhouse", "Agricultural Land", "Weekend Home", "Organic Farm"],
+                    "features": ["Swimming Pool", "Organic Farm", "Orchard", "Borewell", "Security"],
+                    "amenities": ["Caretaker Quarters", "Generator", "Water Tank"],
+                    "builder": "Individual Owner",
+                    "rera": "TN345678",
+                    "floor": "Ground",
+                    "totalFloors": 1,
+                    "facing": "East",
+                    "age": "8 years",
+                    "monthlyMaintenance": "₹2,000",
+                    "city": "chennai",
+                    "locality": "Chengalpattu",
+                    "neighborhood": {
+                        "schools": ["St. Joseph's College", "SRM University"],
+                        "hospitals": ["MIOT Hospital", "Global Hospital"],
+                        "metro": "30 mins to Chennai Airport",
+                        "rating": 4.5,
+                        "safety": "Medium"
+                    },
+                    "marketInsights": {
+                        "pricePerAcre": "₹62.5 Lakh",
+                        "priceTrend": "increasing",
+                        "annualAppreciation": "15%",
+                        "daysOnMarket": 60,
+                        "similarProperties": ["₹1.1 Cr - 1.5 acre @ Mahabalipuram", "₹1.4 Cr - 2 acre @ Sriperumbudur"]
+                    },
+                    "badge": "featured"
+                },
+                {
+                    "id": 6,
+                    "title": "Commercial Space in Pune IT Park",
+                    "price": 25000000,
+                    "priceDisplay": "₹2.5 Cr",
+                    "address": "Hinjewadi Phase 3, Pune, Maharashtra",
+                    "bedrooms": 0,
+                    "bathrooms": 4,
+                    "area": 2000,
+                    "areaUnit": "sq.ft.",
+                    "type": "commercial",
+                    "furnishing": "unfurnished",
+                    "possession": "ready",
+                    "description": "Premium commercial space in Pune's leading IT park. Ideal for tech startups, corporate offices, or BPOs. Comes with raised flooring, centralized AC, and ample parking space.",
+                    "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                    "images": [
+                        "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                        "https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    ],
+                    "tags": ["Commercial", "IT Park", "Office Space", "Pune"],
+                    "features": ["Raised Flooring", "Central AC", "Ample Parking", "Fire Safety", "Elevators"],
+                    "amenities": ["Cafeteria", "ATM", "Conference Rooms", "Security"],
+                    "builder": "Magarpatta City",
+                    "rera": "MH901234",
+                    "floor": "7th",
+                    "totalFloors": 15,
+                    "facing": "North",
+                    "age": "New Construction",
+                    "monthlyMaintenance": "₹25/sq.ft.",
+                    "city": "pune",
+                    "locality": "Hinjewadi",
+                    "neighborhood": {
+                        "schools": ["Symbiosis University", "Indus International School"],
+                        "hospitals": ["Ruby Hall Clinic", "Sahyadri Hospital"],
+                        "metro": "Connected to Pune Metro",
+                        "rating": 4.6,
+                        "safety": "High"
+                    },
+                    "marketInsights": {
+                        "pricePerSqft": "₹12,500",
+                        "priceTrend": "increasing",
+                        "annualAppreciation": "12%",
+                        "daysOnMarket": 30,
+                        "similarProperties": ["₹2.3 Cr - 1800 sq.ft. @ Phase 2", "₹2.7 Cr - 2200 sq.ft. @ Phase 1"]
+                    },
+                    "badge": "new"
+                }
+            ],
+            "cities": [
+                {
+                    "id": 1,
+                    "name": "Mumbai",
+                    "state": "Maharashtra",
+                    "propertyCount": 125000,
+                    "avgPrice": "₹2.8 Cr",
+                    "trend": "increasing",
+                    "icon": "fas fa-subway"
+                },
+                {
+                    "id": 2,
+                    "name": "Delhi NCR",
+                    "state": "Delhi",
+                    "propertyCount": 98000,
+                    "avgPrice": "₹1.9 Cr",
+                    "trend": "stable",
+                    "icon": "fas fa-monument"
+                },
+                {
+                    "id": 3,
+                    "name": "Bangalore",
+                    "state": "Karnataka",
+                    "propertyCount": 145000,
+                    "avgPrice": "₹1.2 Cr",
+                    "trend": "increasing",
+                    "icon": "fas fa-laptop-code"
+                },
+                {
+                    "id": 4,
+                    "name": "Hyderabad",
+                    "state": "Telangana",
+                    "propertyCount": 89000,
+                    "avgPrice": "₹85 Lakh",
+                    "trend": "increasing",
+                    "icon": "fas fa-chart-line"
+                },
+                {
+                    "id": 5,
+                    "name": "Chennai",
+                    "state": "Tamil Nadu",
+                    "propertyCount": 76000,
+                    "avgPrice": "₹1.1 Cr",
+                    "trend": "stable",
+                    "icon": "fas fa-beach-umbrella"
+                },
+                {
+                    "id": 6,
+                    "name": "Pune",
+                    "state": "Maharashtra",
+                    "propertyCount": 92000,
+                    "avgPrice": "₹95 Lakh",
+                    "trend": "increasing",
+                    "icon": "fas fa-university"
+                },
+                {
+                    "id": 7,
+                    "name": "Kolkata",
+                    "state": "West Bengal",
+                    "propertyCount": 54000,
+                    "avgPrice": "₹75 Lakh",
+                    "trend": "stable",
+                    "icon": "fas fa-bridge"
+                },
+                {
+                    "id": 8,
+                    "name": "Ahmedabad",
+                    "state": "Gujarat",
+                    "propertyCount": 48000,
+                    "avgPrice": "₹65 Lakh",
+                    "trend": "increasing",
+                    "icon": "fas fa-industry"
+                }
+            ],
+            "ragInsights": [
+                {
+                    "title": "भारतीय बाजार के लिए अनुकूलित",
+                    "content": "हमारा RAG सिस्टम भारतीय संपत्ति बाजार की विशेषताओं जैसे क्षेत्रीय भिन्नताओं, स्थानीय नियमों (RERA), और बहुभाषी खोज को समझने के लिए प्रशिक्षित है।"
+                },
+                {
+                    "title": "लागत में 65% बचत",
+                    "content": "वेक्टर क्वांटाइजेशन और संपीड़न तकनीकों से भंडारण और खोज लागत में ₹5,000 करोड़ वार्षिक बचत।"
+                },
+                {
+                    "title": "बहुभाषी समर्थन",
+                    "content": "12+ भारतीय भाषाओं में प्राकृतिक भाषा प्रश्नों को समझता है - हिंदी, तमिल, तेलुगु, बंगाली, मराठी, गुजराती, और अधिक।"
+                },
+                {
+                    "title": "वास्तविक समय बाजार विश्लेषण",
+                    "content": "स्थानीय बाजार के रुझान, मूल्य तुलना, और निवेश अवसरों का 50+ आर्थिक संकेतकों के आधार पर विश्लेषण।"
+                }
+            ],
+            "aiResponses": {
+                "greeting": "नमस्ते! मैं आपका AI प्रॉपर्टी असिस्टेंट हूं। मैं आपको भारत में प्रॉपर्टी खोजने, कीमतों की तुलना करने, और स्थानीय बाजार की जानकारी देने में मदद कर सकता हूं। आप किस प्रकार की सहायता चाहते हैं?",
+                "properties": "आपकी खोज मानदंडों के आधार पर, मुझे 6 संपत्तियां मिलीं जो मेल खाती हैं। मुंबई के अपार्टमेंट्स में पिछले एक साल में 12% कीमत वृद्धि देखी गई है, जबकि उपनगरीय घर स्थिर हैं। क्या आप मुझे विशिष्ट सुविधाओं के आधार पर फ़िल्टर करना चाहेंगे?",
+                "pricing": "आपके चुने हुए क्षेत्र में प्रति वर्ग फुट औसत मूल्य ₹7,500 है। लक्जरी संपत्तियां सालाना 8% की दर से सराह रही हैं, जबकि मध्यम श्रेणी के घर 4% पर हैं। हमारा RAG सिस्टम सटीकता के लिए 15+ मूल्य निर्धारण कारकों का विश्लेषण करता है।",
+                "neighborhoods": "मैं विस्तृत पड़ोस अंतर्दृष्टि प्रदान कर सकता हूं! वित्तीय जिले में उच्चतम प्रशंसा दर (10%) है, जबकि परिवार के उपनगर बेहतर मूल्य प्रदान करते हैं। क्या आप अपराध सांख्यिकी, स्कूल रेटिंग, या यात्रा के समय चाहेंगे?",
+                "investment": "निवेश संपत्तियों के लिए, नई बुनियादी ढांचा परियोजनाओं वाले क्षेत्रों पर विचार करें। हमारा डेटा उभरते हुए पड़ोस में 15% अधिक ROI दिखाता है। RAG सिस्टम भविष्यवाणियों के लिए 50+ आर्थिक संकेतकों का विश्लेषण करता है।",
+                "loan": "होम लोन के लिए, SBI 6.8% पर सबसे कम ब्याज दर प्रदान करता है। ₹50 लाख के लोन के लिए 20 साल की अवधि पर EMI लगभग ₹38,500 होगी। क्या आप अपनी पात्रता की जांच करना चाहेंगे?",
+                "help": "मैं इनमें मदद कर सकता हूं: 1) संपत्ति खोज और फ़िल्टर 2) मूल्य तुलना 3) पड़ोस अंतर्दृष्टि 4) निवेश विश्लेषण 5) EMI गणना 6) बाजार के रुझान 7) कानूनी सत्यापन 8) बिल्डर रेटिंग। आप क्या जानना चाहेंगे?"
+            }
+        }
+    </script>
+
+    <script>
+        // Comprehensive Indian Real Estate Application
+        class BharatRealEstateAI {
+            constructor() {
+                this.data = JSON.parse(document.getElementById('backendData').textContent);
+                this.currentProperties = this.data.properties;
+                this.currentUser = null;
+                this.savedProperties = new Set();
+                this.init();
+            }
+
+            init() {
+                this.initDOM();
+                this.initEventListeners();
+                this.renderProperties();
+                this.renderCities();
+                this.renderRagInsights();
+                this.setupChat();
+            }
+
+            initDOM() {
+                // Cache DOM elements
+                this.elements = {
+                    propertiesGrid: document.getElementById('propertiesGrid'),
+                    citiesGrid: document.getElementById('citiesGrid'),
+                    ragInsights: document.getElementById('ragInsights'),
+                    chatBody: document.getElementById('chatBody'),
+                    chatInput: document.getElementById('chatInput'),
+                    sendChatBtn: document.getElementById('sendChatBtn'),
+                    searchForm: document.getElementById('searchForm'),
+                    searchLoading: document.getElementById('searchLoading'),
+                    propertyModal: document.getElementById('propertyModal'),
+                    closeModal: document.getElementById('closeModal'),
+                    propertyModalBody: document.getElementById('propertyModalBody'),
+                    loginModal: document.getElementById('loginModal'),
+                    closeLoginModal: document.getElementById('closeLoginModal'),
+                    loginBtn: document.getElementById('loginBtn'),
+                    signupBtn: document.getElementById('signupBtn'),
+                    submitLogin: document.getElementById('submitLogin'),
+                    budget: document.getElementById('budget'),
+                    budgetValue: document.getElementById('budgetValue'),
+                    area: document.getElementById('area'),
+                    areaValue: document.getElementById('areaValue')
+                };
+
+                // Initialize range inputs
+                this.updateRangeValue(this.elements.budget, this.elements.budgetValue, true);
+                this.updateRangeValue(this.elements.area, this.elements.areaValue, false);
+            }
+
+            initEventListeners() {
+                // Range inputs
+                this.elements.budget.addEventListener('input', () => 
+                    this.updateRangeValue(this.elements.budget, this.elements.budgetValue, true));
+                this.elements.area.addEventListener('input', () => 
+                    this.updateRangeValue(this.elements.area, this.elements.areaValue, false));
+
+                // Search form
+                this.elements.searchForm.addEventListener('submit', (e) => this.handleSearch(e));
+
+                // Tab switching
+                document.querySelectorAll('.type-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => this.handleTabSwitch(e));
+                });
+
+                // Chat
+                this.elements.sendChatBtn.addEventListener('click', () => this.handleChat());
+                this.elements.chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.handleChat();
+                });
+
+                // Modals
+                this.elements.closeModal.addEventListener('click', () => 
+                    this.elements.propertyModal.style.display = 'none');
+                this.elements.closeLoginModal.addEventListener('click', () => 
+                    this.elements.loginModal.style.display = 'none');
+
+                // Auth
+                this.elements.loginBtn.addEventListener('click', () => 
+                    this.elements.loginModal.style.display = 'flex');
+                this.elements.signupBtn.addEventListener('click', () => 
+                    this.showRegisterForm());
+                this.elements.submitLogin.addEventListener('click', () => this.handleLogin());
+
+                // Navigation
+                document.getElementById('propertiesLink').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelector('.properties-section').scrollIntoView({ behavior: 'smooth' });
+                });
+
+                window.addEventListener('click', (e) => {
+                    if (e.target === this.elements.propertyModal) 
+                        this.elements.propertyModal.style.display = 'none';
+                    if (e.target === this.elements.loginModal) 
+                        this.elements.loginModal.style.display = 'none';
+                });
+            }
+
+            updateRangeValue(input, display, isPrice) {
+                const value = parseInt(input.value);
+                if (isPrice) {
+                    if (value >= 10000000) {
+                        display.textContent = `₹${(value / 10000000).toFixed(1)} Cr`;
+                    } else if (value >= 100000) {
+                        display.textContent = `₹${(value / 100000).toFixed(0)} Lakh`;
+                    } else {
+                        display.textContent = `₹${value.toLocaleString()}`;
+                    }
+                } else {
+                    display.textContent = `${value.toLocaleString()} sq.ft.`;
+                }
+            }
+
+            formatPrice(price) {
+                if (price >= 10000000) {
+                    return `₹${(price / 10000000).toFixed(1)} Cr`;
+                } else if (price >= 100000) {
+                    return `₹${(price / 100000).toFixed(0)} Lakh`;
+                } else {
+                    return `₹${price.toLocaleString()}`;
+                }
+            }
+
+            renderProperties() {
+                this.elements.propertiesGrid.innerHTML = '';
+                
+                this.currentProperties.forEach(property => {
+                    const card = document.createElement('div');
+                    card.className = 'property-card';
+                    card.dataset.id = property.id;
+                    
+                    // Create badge
+                    let badge = '';
+                    if (property.badge === 'premium') {
+                        badge = '<span class="badge badge-premium" style="position: absolute; top: 15px; right: 15px; z-index: 2;">Premium</span>';
+                    } else if (property.badge === 'featured') {
+                        badge = '<span class="badge badge-featured" style="position: absolute; top: 15px; right: 15px; z-index: 2;">Featured</span>';
+                    } else if (property.badge === 'new') {
+                        badge = '<span class="badge badge-new" style="position: absolute; top: 15px; right: 15px; z-index: 2;">New</span>';
+                    }
+                    
+                    card.innerHTML = `
+                        ${badge}
+                        <img src="${property.image}" alt="${property.title}" class="property-image">
+                        <div class="property-content">
+                            <div class="property-header">
+                                <div class="property-price">${property.priceDisplay}</div>
+                                <div class="property-rating">
+                                    <i class="fas fa-star"></i> ${property.neighborhood.rating}
+                                </div>
+                            </div>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${property.address}</span>
+                            </div>
+                            <div class="property-features">
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bed"></i>
+                                    </div>
+                                    <div>
+                                        <div class="feature-text">${property.bedrooms} BHK</div>
+                                        <div class="feature-label">Bedrooms</div>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-vector-square"></i>
+                                    </div>
+                                    <div>
+                                        <div class="feature-text">${property.area.toLocaleString()} ${property.areaUnit}</div>
+                                        <div class="feature-label">Area</div>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bath"></i>
+                                    </div>
+                                    <div>
+                                        <div class="feature-text">${property.bathrooms}</div>
+                                        <div class="feature-label">Bathrooms</div>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-couch"></i>
+                                    </div>
+                                    <div>
+                                        <div class="feature-text">${property.furnishing.replace('-', ' ').toUpperCase()}</div>
+                                        <div class="feature-label">Furnishing</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="property-description" style="margin: 1rem 0; font-size: 0.95rem; color: var(--gray);">
+                                ${property.description.substring(0, 120)}...
+                            </p>
+                            <div class="property-tags">
+                                ${property.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                            <div class="property-actions">
+                                <button class="action-btn save" onclick="app.saveProperty(${property.id})">
+                                    <i class="far fa-heart"></i> Save
+                                </button>
+                                <button class="action-btn contact" onclick="app.viewProperty(${property.id})">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    this.elements.propertiesGrid.appendChild(card);
+                });
+            }
+
+            renderCities() {
+                this.elements.citiesGrid.innerHTML = '';
+                
+                this.data.cities.forEach(city => {
+                    const card = document.createElement('div');
+                    card.className = 'city-card';
+                    
+                    card.innerHTML = `
+                        <div class="city-icon">
+                            <i class="${city.icon}"></i>
+                        </div>
+                        <div class="city-name">${city.name}</div>
+                        <div class="city-stats">${city.propertyCount.toLocaleString()} Properties</div>
+                        <div class="city-price">Avg: ${city.avgPrice}</div>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; color: ${city.trend === 'increasing' ? 'var(--green)' : 'var(--gray)'};">
+                            <i class="fas fa-${city.trend === 'increasing' ? 'arrow-up' : 'minus'}"></i>
+                            ${city.trend === 'increasing' ? 'Prices Rising' : 'Stable Market'}
+                        </div>
+                    `;
+                    
+                    card.addEventListener('click', () => {
+                        document.getElementById('city').value = city.name.toLowerCase().replace(' ncr', '');
+                        document.getElementById('searchForm').dispatchEvent(new Event('submit'));
+                        document.querySelector('.search-section').scrollIntoView({ behavior: 'smooth' });
+                    });
+                    
+                    this.elements.citiesGrid.appendChild(card);
+                });
+            }
+
+            renderRagInsights() {
+                this.elements.ragInsights.innerHTML = '';
+                
+                this.data.ragInsights.forEach(insight => {
+                    const card = document.createElement('div');
+                    card.className = 'rag-card';
+                    
+                    card.innerHTML = `
+                        <div class="rag-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>${insight.title}</h3>
+                        <p>${insight.content}</p>
+                    `;
+                    
+                    this.elements.ragInsights.appendChild(card);
+                });
+            }
+
+            setupChat() {
+                // Pre-populate with initial messages
+                this.addChatMessage(this.data.aiResponses.greeting, 'ai');
+                this.addChatMessage("Hello! I'm your AI property assistant. I can help you find properties, compare prices, and provide local market insights across India. How can I assist you today?", 'ai');
+            }
+
+            addChatMessage(message, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${sender}-message`;
+                messageDiv.innerHTML = `<p>${message}</p>`;
+                this.elements.chatBody.appendChild(messageDiv);
+                this.elements.chatBody.scrollTop = this.elements.chatBody.scrollHeight;
+            }
+
+            handleChat() {
+                const message = this.elements.chatInput.value.trim();
+                if (!message) return;
+
+                // Add user message
+                this.addChatMessage(message, 'user');
+                this.elements.chatInput.value = '';
+
+                // Simulate AI thinking
+                setTimeout(() => {
+                    let response = this.data.aiResponses.help;
+                    
+                    const lowerMessage = message.toLowerCase();
+                    if (lowerMessage.includes('property') || lowerMessage.includes('home') || lowerMessage.includes('house') || lowerMessage.includes('flat')) {
+                        response = this.data.aiResponses.properties;
+                    } else if (lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('rate')) {
+                        response = this.data.aiResponses.pricing;
+                    } else if (lowerMessage.includes('neighborhood') || lowerMessage.includes('area') || lowerMessage.includes('location')) {
+                        response = this.data.aiResponses.neighborhoods;
+                    } else if (lowerMessage.includes('investment') || lowerMessage.includes('roi') || lowerMessage.includes('return')) {
+                        response = this.data.aiResponses.investment;
+                    } else if (lowerMessage.includes('loan') || lowerMessage.includes('emi') || lowerMessage.includes('mortgage')) {
+                        response = this.data.aiResponses.loan;
+                    } else if (lowerMessage.includes('hi') || lowerMessage.includes('hello') || lowerMessage.includes('नमस्ते') || lowerMessage.includes('ಹಲೋ')) {
+                        response = this.data.aiResponses.greeting;
+                    }
+
+                    this.addChatMessage(response, 'ai');
+                }, 1000);
+            }
+
+            handleSearch(e) {
+                e.preventDefault();
+                
+                // Show loading
+                this.elements.searchLoading.classList.remove('hidden');
+                
+                // Get form values
+                const city = document.getElementById('city').value;
+                const locality = document.getElementById('locality').value.toLowerCase();
+                const propertyType = document.getElementById('propertyType').value;
+                const budget = parseInt(document.getElementById('budget').value);
+                const bedrooms = document.getElementById('bedrooms').value;
+                const furnishing = document.getElementById('furnishing').value;
+                const area = parseInt(document.getElementById('area').value);
+                const possession = document.getElementById('possession').value;
+                
+                // Filter properties
+                let filtered = this.data.properties;
+                
+                if (city) {
+                    filtered = filtered.filter(p => p.city === city);
+                }
+                
+                if (locality) {
+                    filtered = filtered.filter(p => 
+                        p.address.toLowerCase().includes(locality) || 
+                        p.locality.toLowerCase().includes(locality)
+                    );
+                }
+                
+                if (propertyType) {
+                    filtered = filtered.filter(p => p.type === propertyType);
+                }
+                
+                if (bedrooms) {
+                    filtered = filtered.filter(p => p.bedrooms >= parseInt(bedrooms));
+                }
+                
+                if (furnishing) {
+                    filtered = filtered.filter(p => p.furnishing === furnishing);
+                }
+                
+                filtered = filtered.filter(p => p.price <= budget);
+                filtered = filtered.filter(p => p.area >= area);
+                
+                if (possession) {
+                    if (possession === 'ready') {
+                        filtered = filtered.filter(p => p.possession === 'ready');
+                    } else if (possession === 'under-construction') {
+                        filtered = filtered.filter(p => p.possession === 'under-construction');
+                    }
+                }
+                
+                // Update and render
+                this.currentProperties = filtered;
+                
+                setTimeout(() => {
+                    this.renderProperties();
+                    this.elements.searchLoading.classList.add('hidden');
+                    
+                    // Add AI chat message about search results
+                    this.addChatMessage(`I found ${filtered.length} properties matching your criteria. ${filtered.length > 0 ? 'The average price is ' + this.formatPrice(filtered.reduce((sum, p) => sum + p.price, 0) / filtered.length) + '.' : 'Try broadening your search filters.'}`, 'ai');
+                }, 800);
+            }
+
+            handleTabSwitch(e) {
+                const tab = e.target;
+                const tabId = tab.id;
+                
+                // Update active tab
+                document.querySelectorAll('.type-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                tab.classList.add('active');
+                
+                // Update search form based on tab
+                let filtered = this.data.properties;
+                
+                if (tabId === 'rentTab') {
+                    filtered = filtered.filter(p => p.price < 50000); // Assuming rental properties have price < 50k
+                    document.querySelector('.search-btn').innerHTML = '<i class="fas fa-search"></i> Search Rental Properties';
+                } else if (tabId === 'buyTab') {
+                    filtered = filtered.filter(p => p.price >= 500000); // Assuming purchase properties
+                    document.querySelector('.search-btn').innerHTML = '<i class="fas fa-search"></i> Search Properties';
+                } else if (tabId === 'commercialTab') {
+                    filtered = filtered.filter(p => p.type === 'commercial');
+                    document.querySelector('.search-btn').innerHTML = '<i class="fas fa-search"></i> Search Commercial Properties';
+                }
+                
+                this.currentProperties = filtered;
+                this.renderProperties();
+            }
+
+            viewProperty(id) {
+                const property = this.data.properties.find(p => p.id === id);
+                if (!property) return;
+
+                const modalBody = this.elements.propertyModalBody;
+                modalBody.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div>
+                            <div style="position: relative; margin-bottom: 1rem;">
+                                <img src="${property.image}" alt="${property.title}" style="width: 100%; border-radius: 12px;">
+                                <span class="badge badge-${property.badge}" style="position: absolute; top: 15px; left: 15px;">
+                                    ${property.badge.charAt(0).toUpperCase() + property.badge.slice(1)}
+                                </span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+                                ${property.images.slice(1).map(img => 
+                                    `<img src="${img}" alt="Property" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; cursor: pointer;" onclick="this.parentElement.previousElementSibling.firstElementChild.src='${img}'">`
+                                ).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h2 style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--dark);">${property.title}</h2>
+                            <div style="font-size: 2.2rem; font-weight: 700; color: var(--blue); margin-bottom: 1rem;">${property.priceDisplay}</div>
+                            <div style="color: var(--gray); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--saffron);"></i>
+                                ${property.address}
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; padding: 1.5rem; background: var(--light-gray); border-radius: 12px;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--blue);">${property.bedrooms}</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">Bedrooms</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--blue);">${property.bathrooms}</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">Bathrooms</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--blue);">${property.area.toLocaleString()}</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">${property.areaUnit}</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--blue);">${property.floor}</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">Floor</div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <h3 style="margin-bottom: 0.5rem; color: var(--dark);">Description</h3>
+                                <p style="color: var(--gray); line-height: 1.6;">${property.description}</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <h3 style="margin-bottom: 0.5rem; color: var(--dark);">Features & Amenities</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                    ${property.features.map(feature => 
+                                        `<span class="tag" style="background: rgba(0, 0, 128, 0.1);">${feature}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(255, 153, 51, 0.05), rgba(19, 136, 8, 0.05)); padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: var(--dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-brain" style="color: var(--saffron);"></i>
+                            RAG-Powered Market Insights
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Price per ${property.areaUnit === 'acre' ? 'Acre' : 'Sq.ft.'}</div>
+                                <div style="font-size: 1.3rem; font-weight: 600; color: var(--blue);">${property.marketInsights.pricePerSqft}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Annual Appreciation</div>
+                                <div style="font-size: 1.3rem; font-weight: 600; color: var(--green);">${property.marketInsights.annualAppreciation}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Days on Market</div>
+                                <div style="font-size: 1.3rem; font-weight: 600; color: var(--dark);">${property.marketInsights.daysOnMarket}</div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 1rem; color: var(--gray); font-size: 0.95rem;">
+                            Our AI analysis shows properties in ${property.locality} are ${property.marketInsights.priceTrend === 'increasing' ? 'appreciating rapidly' : 'stable'}.
+                            ${property.marketInsights.similarProperties.length} similar properties available in the area.
+                        </p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <h3 style="margin-bottom: 1rem; color: var(--dark);">Neighborhood</h3>
+                            <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow);">
+                                <div style="margin-bottom: 1rem;">
+                                    <div style="font-weight: 600; color: var(--dark); margin-bottom: 0.5rem;">Schools Nearby</div>
+                                    <div style="color: var(--gray); font-size: 0.95rem;">
+                                        ${property.neighborhood.schools.join(', ')}
+                                    </div>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <div style="font-weight: 600; color: var(--dark); margin-bottom: 0.5rem;">Hospitals Nearby</div>
+                                    <div style="color: var(--gray); font-size: 0.95rem;">
+                                        ${property.neighborhood.hospitals.join(', ')}
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--dark); margin-bottom: 0.5rem;">Safety Rating</div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <div style="font-size: 1.2rem; color: var(--green);">
+                                            ${'★'.repeat(Math.floor(property.neighborhood.rating))}${'☆'.repeat(5 - Math.floor(property.neighborhood.rating))}
+                                        </div>
+                                        <span style="color: var(--gray);">${property.neighborhood.rating}/5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="margin-bottom: 1rem; color: var(--dark);">Property Details</h3>
+                            <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow);">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                    <div>
+                                        <div style="font-size: 0.9rem; color: var(--gray);">Builder</div>
+                                        <div style="font-weight: 600;">${property.builder}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.9rem; color: var(--gray);">RERA Number</div>
+                                        <div style="font-weight: 600;">${property.rera}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.9rem; color: var(--gray);">Facing</div>
+                                        <div style="font-weight: 600;">${property.facing}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.9rem; color: var(--gray);">Age</div>
+                                        <div style="font-weight: 600;">${property.age}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.9rem; color: var(--gray);">Furnishing</div>
+                                        <div style="font-weight: 600;">${property.furnishing.replace('-', ' ').toUpperCase()}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.9rem; color: var(--gray);">Maintenance</div>
+                                        <div style="font-weight: 600;">${property.monthlyMaintenance || 'N/A'}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button class="btn btn-primary" style="flex: 1; padding: 15px; font-size: 1.1rem;" onclick="app.contactAgent(${property.id})">
+                            <i class="fas fa-user-tie"></i> Contact Agent
+                        </button>
+                        <button class="btn btn-secondary" style="flex: 1; padding: 15px; font-size: 1.1rem;" onclick="app.scheduleSiteVisit(${property.id})">
+                            <i class="fas fa-calendar-alt"></i> Schedule Site Visit
+                        </button>
+                        <button class="btn" style="flex: 1; padding: 15px; font-size: 1.1rem; background: var(--light-gray); color: var(--dark);" onclick="app.saveProperty(${property.id})">
+                            <i class="far fa-heart"></i> Save Property
+                        </button>
+                    </div>
+                `;
+                
+                this.elements.propertyModal.style.display = 'flex';
+            }
+
+            saveProperty(id) {
+                this.savedProperties.add(id);
+                alert('Property saved to your favorites!');
+            }
+
+            contactAgent(id) {
+                const property = this.data.properties.find(p => p.id === id);
+                if (!property) return;
+                
+                alert(`Connecting you with our verified agent for "${property.title}". Our AI will match you with the best agent for this property type.`);
+            }
+
+            scheduleSiteVisit(id) {
+                const property = this.data.properties.find(p => p.id === id);
+                if (!property) return;
+                
+                alert(`Site visit scheduled for "${property.title}"! Our representative will contact you within 24 hours to confirm the appointment.`);
+            }
+
+            handleLogin() {
+                const email = document.getElementById('modalEmail').value;
+                const password = document.getElementById('modalPassword').value;
+                
+                if (email && password) {
+                    this.currentUser = {
+                        email: email,
+                        name: email.split('@')[0]
+                    };
+                    
+                    alert(`Welcome ${this.currentUser.name}! Login successful.`);
+                    this.elements.loginModal.style.display = 'none';
+                    
+                    // Update UI for logged in user
+                    this.elements.loginBtn.innerHTML = `<i class="fas fa-user"></i> ${this.currentUser.name}`;
+                    this.elements.signupBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+                    
+                    // Update event listener for logout
+                    this.elements.signupBtn.onclick = () => {
+                        this.currentUser = null;
+                        this.elements.loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login`;
+                        this.elements.signupBtn.innerHTML = `<i class="fas fa-user-plus"></i> Register`;
+                        alert('Logged out successfully!');
+                    };
+                } else {
+                    alert('Please enter both email and password.');
+                }
+            }
+
+            showRegisterForm() {
+                if (this.currentUser) {
+                    // Logout if already logged in
+                    this.currentUser = null;
+                    this.elements.loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login`;
+                    this.elements.signupBtn.innerHTML = `<i class="fas fa-user-plus"></i> Register`;
+                    alert('Logged out successfully!');
+                    return;
+                }
+                
+                this.elements.loginModal.style.display = 'flex';
+                const modalBody = document.querySelector('#loginModal .modal-body');
+                modalBody.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="font-size: 2rem; color: var(--blue); margin-bottom: 1rem;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h2 style="color: var(--dark);">Create Account</h2>
+                        <p style="color: var(--gray);">Join India's largest AI-powered real estate platform</p>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label" for="regName">Full Name</label>
+                        <input type="text" class="form-control" id="regName" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label" for="regMobile">Mobile Number</label>
+                        <input type="tel" class="form-control" id="regMobile" placeholder="Enter 10-digit mobile number">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label" for="regEmail">Email Address</label>
+                        <input type="email" class="form-control" id="regEmail" placeholder="Enter email address">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label class="form-label" for="regPassword">Create Password</label>
+                        <input type="password" class="form-control" id="regPassword" placeholder="Create a strong password">
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;" onclick="app.handleRegister()">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <p style="color: var(--gray);">Already have an account? 
+                            <a href="#" onclick="app.showLoginForm()" style="color: var(--blue); font-weight: 600;">Login here</a>
+                        </p>
+                    </div>
+                `;
+            }
+
+            showLoginForm() {
+                window.location.reload(); // Simple reload to show login form
+            }
+
+            handleRegister() {
+                const name = document.getElementById('regName').value;
+                const mobile = document.getElementById('regMobile').value;
+                const email = document.getElementById('regEmail').value;
+                const password = document.getElementById('regPassword').value;
+                
+                if (name && mobile && email && password) {
+                    this.currentUser = {
+                        name: name,
+                        email: email,
+                        mobile: mobile
+                    };
+                    
+                    alert(`Welcome ${name}! Your account has been created successfully.`);
+                    this.elements.loginModal.style.display = 'none';
+                    
+                    // Update UI
+                    this.elements.loginBtn.innerHTML = `<i class="fas fa-user"></i> ${name}`;
+                    this.elements.signupBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> Logout`;
+                    
+                    // Update event listener for logout
+                    this.elements.signupBtn.onclick = () => {
+                        this.currentUser = null;
+                        this.elements.loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login`;
+                        this.elements.signupBtn.innerHTML = `<i class="fas fa-user-plus"></i> Register`;
+                        alert('Logged out successfully!');
+                    };
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            }
+        }
+
+        // Initialize application
+        const app = new BharatRealEstateAI();
+        window.app = app; // Make app available globally for onclick handlers
+    </script>
+</body>
+</html>
